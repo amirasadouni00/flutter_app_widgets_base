@@ -68,18 +68,29 @@ class MyApp extends StatelessWidget {
                 SizedBox(height: 40),
                 // Row avec icônes
                 Row(
-                  mainAxisAlignment:
-                      MainAxisAlignment.spaceAround, // espace autour
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Icon(Icons.home, color: Colors.blue, size: 40),
                     Icon(Icons.star, color: Colors.amber, size: 40),
                     Icon(Icons.settings, color: Colors.grey, size: 40),
-                    Icon(
-                      Icons.favorite,
-                      color: Colors.red,
-                      size: 40,
-                    ), // 4ᵉ icône
+                    Icon(Icons.favorite, color: Colors.red, size: 40),
+                  ],
+                ),
+                SizedBox(height: 40),
+                // Deuxième colonne
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text('Titre principal', style: TextStyle(fontSize: 22)),
+                    SizedBox(height: 20),
+                    Text(
+                      'Sous-titre ou description',
+                      style: TextStyle(fontSize: 18),
+                    ),
+                    SizedBox(height: 20),
+                    Icon(Icons.thumb_up, color: Colors.green, size: 40),
                   ],
                 ),
                 SizedBox(height: 40),
