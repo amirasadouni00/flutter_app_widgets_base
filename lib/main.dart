@@ -1,102 +1,101 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Widgets Base',
-      home: Scaffold(
-        appBar: AppBar(title: Text('Atelier Flutter 02')),
-        body: SingleChildScrollView(
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+      debugShowCheckedModeBanner: false,
+      home: const PageWidgets(),
+    );
+  }
+}
+
+class PageWidgets extends StatelessWidget {
+  const PageWidgets({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFF2F8),
+      appBar: AppBar(
+        backgroundColor: Colors.black87,
+        title: const Text("flutter_app_widgets_base"),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
+
+            const Text("Hello World!", style: TextStyle(fontSize: 22)),
+
+            const SizedBox(height: 20),
+
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.blueAccent,
+                borderRadius: BorderRadius.circular(25),
+              ),
+              child: const Text(
+                "Boîte stylisée avec Container",
+                style: TextStyle(color: Colors.white, fontSize: 18),
+              ),
+            ),
+
+            const SizedBox(height: 25),
+
+            Stack(
+              alignment: Alignment.center,
               children: [
-                SizedBox(height: 20),
-                // Texte 1
-                Text('Hello World!', style: TextStyle(fontSize: 24)),
-                SizedBox(height: 16),
-                // Texte 2
-                Text(
-                  'Bienvenue sur Flutter!',
-                  style: TextStyle(fontSize: 20, color: Colors.blue),
-                ),
-                SizedBox(height: 20),
-                // Container stylisé
                 Container(
-                  margin: EdgeInsets.all(20),
-                  padding: EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.green,
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Column(
-                    children: [
-                      Text(
-                        'Boîte stylisée avec Container',
-                        style: TextStyle(color: Colors.white, fontSize: 18),
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        'Voici un autre texte dans la boîte',
-                        style: TextStyle(color: Colors.white, fontSize: 16),
-                      ),
-                    ],
-                  ),
+                  width: 220,
+                  height: 220,
+                  color: Colors.lightBlueAccent,
                 ),
-                SizedBox(height: 20),
-                // Stack centré avec texte sur l'étoile
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Container(width: 200, height: 200, color: Colors.blue[100]),
-                    Icon(Icons.star, size: 100, color: Colors.amber),
-                    Text(
-                      "Superposé !",
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ],
+                const Icon(Icons.star, size: 90, color: Colors.amber),
+                const Text(
+                  "Superposé !",
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                 ),
-                SizedBox(height: 40),
-                // Row avec icônes
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Icon(Icons.home, color: Colors.blue, size: 40),
-                    Icon(Icons.star, color: Colors.amber, size: 40),
-                    Icon(Icons.settings, color: Colors.grey, size: 40),
-                    Icon(Icons.favorite, color: Colors.red, size: 40),
-                  ],
-                ),
-                SizedBox(height: 40),
-                // Deuxième colonne
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text('Titre principal', style: TextStyle(fontSize: 22)),
-                    SizedBox(height: 20),
-                    Text(
-                      'Sous-titre ou description',
-                      style: TextStyle(fontSize: 18),
-                    ),
-                    SizedBox(height: 20),
-                    Icon(Icons.thumb_up, color: Colors.green, size: 40),
-                  ],
-                ),
-                SizedBox(height: 40),
               ],
             ),
-          ),
+
+            const SizedBox(height: 25),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: const [
+                Icon(Icons.home, color: Colors.blue, size: 40),
+                Icon(Icons.star, color: Colors.amber, size: 40),
+                Icon(Icons.settings, color: Colors.grey, size: 40),
+              ],
+            ),
+
+            const SizedBox(height: 20),
+
+            const Text(
+              "Titre   principal",
+              style: TextStyle(fontSize: 24, color: Colors.black87),
+            ),
+
+            const SizedBox(height: 10),
+
+            const Text(
+              "Sous-titre   ou   description",
+              style: TextStyle(fontSize: 16, color: Colors.black54),
+            ),
+
+            const SizedBox(height: 10),
+
+            const Icon(Icons.thumb_up, color: Colors.green, size: 40),
+          ],
         ),
       ),
     );
